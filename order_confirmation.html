@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmed! | Everbloom 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .confirmation-container {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 40px;
+        background: var(--card-bg);
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .confirmation-container h1 {
+        color: green;
+        margin-bottom: 20px;
+      }
+      .order-number {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin: 10px 0;
+        color: var(--accent-purple);
+      }
+      .button-group a {
+        margin: 10px;
+        min-width: 200px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <div class="confirmation-container">
+        <h1>✅ Order Placed Successfully!</h1>
+        <p>Thank you for your rental with Everbloom Rentals.</p>
+        
+        <p>Your Order Number is:</p>
+        <div class="order-number" id="orderIdDisplay">Loading...</div>
+        
+        <p>A confirmation will be sent to your email address shortly.</p>
+
+        <div class="button-group">
+          <a href="orders.html" class="btn primary-btn">View My Orders</a>
+          <a href="index.html" class="btn secondary-btn">Back to Home</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        
+        if (orderId) {
+          document.getElementById('orderIdDisplay').textContent = orderId;
+        } else {
+          document.getElementById('orderIdDisplay').textContent = 'N/A';
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Everbloom Rentals 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js" type="module"></script>
+
+    <style>
+      /* Checkout Specific Styles */
+      .checkout-layout {
+        max-width: 1000px;
+        margin: 50px auto;
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .checkout-form-section {
+        flex: 2;
+      }
+      .checkout-form-section input, .checkout-form-section textarea, .checkout-form-section select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      .address-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .form-section {
+        border: 1px solid #eee;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+      }
+      .form-section h3 {
+        border-bottom: 1px dashed var(--accent-purple);
+        padding-bottom: 10px;
+        margin-top: 0;
+      }
+
+      .order-summary-section {
+        flex: 1;
+        position: sticky;
+        top: 100px;
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .summary-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+      }
+      .summary-list li {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95em;
+        border-bottom: 1px dashed #eee;
+        padding: 5px 0;
+      }
+      .payment-methods label {
+        display: block;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .payment-methods input[type="radio"]:checked + label {
+        border-color: var(--accent-purple);
+        box-shadow: 0 0 5px rgba(138, 43, 226, 0.3);
+      }
+    </style>
+  </head>
+
+  <body>
+        <header class="site-header minimal-header">
+      <div class="header-content">
+        <div class="header-top">
+          <a href="index.html">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo"/>
+          </a>
+          <h1>Checkout & Payment</h1>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="checkout-layout">
+                <section class="checkout-form-section">
+          <form id="checkoutForm">
+                        <div class="form-section">
+              <h3>1. Your Details</h3>
+              <p id="authStatus">Please wait, checking login status...</p>
+              <input type="text" id="checkoutName" placeholder="Full Name" required />
+              <input type="tel" id="checkoutPhone" placeholder="Phone Number" required />
+            </div>
+
+                        <div class="form-section">
+              <h3>2. Delivery Address</h3>
+              <textarea id="checkoutAddressLine1" placeholder="House Number, Street, Landmark" rows="2" required></textarea>
+              <div class="address-group">
+                <input type="text" id="checkoutCity" placeholder="City" required />
+                <input type="text" id="checkoutState" placeholder="State" required />
+              </div>
+              <input type="text" id="checkoutPincode" placeholder="Pincode" required />
+            </div>
+
+                        <div class="form-section">
+              <h3>3. Payment Method</h3>
+              <div class="payment-methods">
+                <input type="radio" id="pay_upi" name="paymentMethod" value="UPI" required checked />
+                <label for="pay_upi">UPI/Netbanking (Instant Payment)</label>
+                
+                <input type="radio" id="pay_cod" name="paymentMethod" value="COD" disabled />
+                <label for="pay_cod" style="color: #999;">Cash on Delivery (Currently Unavailable)</label>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn primary-btn" id="placeOrderBtn" style="width: 100%; padding: 15px 20px;">
+              Place Order & Pay <span id="finalPayAmount">₹0</span>
+            </button>
+          </form>
+        </section>
+
+                <section class="order-summary-section">
+          <h3>Order Summary</h3>
+          <ul id="summaryItemsList" class="summary-list">
+                      </ul>
+
+          <div class="summary-table">
+            <p>Total Rental Fees: <span id="summaryRentalFee">₹0</span></p>
+            <p>Total Deposit: <span id="summaryDeposit">₹0</span></p>
+            <p>Shipping/Cleaning Fee: <span id="summaryShipping">₹200</span></p>
+            <p class="total-row">Total Payable Now: <span id="summaryTotalPayable">₹0</span></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+        <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+    <script type="module" src="cart_state.js"></script>
+    <script type="module" src="checkout_logic.js"></script>
+  </body>
+</html>

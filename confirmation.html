@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmed - Everbloom Rentals</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header sticky-header">
+      <div class="header-content">
+        <div class="header-top">
+          <img
+            src="https://i.imgur.com/4AiXzf8.png"
+            alt="Everbloom Logo"
+            class="small-logo"
+          />
+          <div class="header-title">
+            <h1>Everbloom Rentals</h1>
+            <p class="tagline">
+              Dress up your little star for every occasion — without buying new!
+            </p>
+          </div>
+        </div>
+        <nav class="main-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="accessories.html" class="nav-link">Accessories</a>
+          <div class="nav-icons">
+            <a href="cart.html" class="nav-icon">Cart</a>
+            <div class="dropdown">
+              <a href="#" class="nav-icon dropdown-toggle">
+                <span id="profileNameDisplay">Profile</span>
+              </a>
+              <div class="dropdown-content" id="profileDropdown"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Success Message -->
+    <section
+      style="
+        padding: 80px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #ffb6c1, #e6e6fa);
+      "
+    >
+      <h1 style="color: white; font-size: 2.5em">Thank You!</h1>
+      <p style="color: white; font-size: 1.4em">
+        Your order has been placed successfully.
+      </p>
+      <div
+        style="
+          background: white;
+          padding: 30px;
+          border-radius: 15px;
+          max-width: 600px;
+          margin: 40px auto;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        "
+      >
+        <p>
+          <strong>Order ID:</strong>
+          <span id="orderIdDisplay" style="color: #ff69b4; font-size: 1.2em"
+            >Loading...</span
+          >
+        </p>
+        <p>We'll send you an email with all the details.</p>
+        <p>
+          Track your order in
+          <a href="orders.html" style="color: #ff69b4; font-weight: bold"
+            >My Orders</a
+          >
+        </p>
+        <a
+          href="index.html"
+          class="btn"
+          style="margin-top: 20px; padding: 15px 40px; font-size: 1.2em"
+          >Continue Shopping</a
+        >
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Everbloom Rentals — Made with love for your little stars
+    </footer>
+
+    <script type="module">
+      import { initAuth, setProfileElements } from './auth_state.js';
+
+      setProfileElements(
+        document.getElementById('profileDropdown'),
+        document.getElementById('profileNameDisplay')
+      );
+      initAuth();
+
+      // Show Order ID from URL
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('orderId');
+      document.getElementById('orderIdDisplay').textContent = orderId || 'N/A';
+
+      // Sticky header
+      window.addEventListener('scroll', () => {
+        document
+          .querySelector('.sticky-header')
+          ?.classList.toggle('shrink', window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Everbloom Rentals 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+  </head>
+  <body>
+    <!-- Simplified Header -->
+    <header class="site-header">
+      <div class="header-content">
+        <div class="header-top">
+          <img
+            src="https://i.imgur.com/4AiXzf8.png"
+            alt="Everbloom Logo"
+            class="small-logo"
+          />
+          <div class="header-title">
+            <h1>Everbloom Rentals</h1>
+          </div>
+        </div>
+        <nav class="main-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="accessories.html" class="nav-link">Accessories</a>
+        </nav>
+      </div>
+    </header>
+
+    <section style="padding: 60px 20px; text-align: center">
+      <div class="login-form">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button type="submit" class="btn" style="width: 100%">Login</button>
+        </form>
+        <p style="margin-top: 15px">
+          <a href="#" id="forgotPassword">Forgot Password?</a>
+        </p>
+        <p style="margin-top: 10px">
+          <a href="#signup" class="btn-outline" style="display: inline-block"
+            >Don't have an account? Sign Up</a
+          >
+        </p>
+      </div>
+
+      <div
+        class="signup-form"
+        id="signup"
+        style="margin-top: 30px; display: none"
+      >
+        <h2>Sign Up</h2>
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" required />
+          </div>
+          <div class="form-group">
+            <label for="displayName">Display Name</label>
+            <input type="text" id="displayName" required />
+          </div>
+          <button type="submit" class="btn" style="width: 100%">Sign Up</button>
+        </form>
+        <p style="margin-top: 10px">
+          <a href="#login" class="btn-outline" style="display: inline-block"
+            >Already have an account? Login</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Everbloom Rentals — Made with 💕 for your little stars
+    </footer>
+
+    <script type="module">
+      import { login, signup, forgotPassword } from './auth_state.js'; // Fix: Removed 'auth' import
+
+      // Toggle forms
+      document
+        .querySelectorAll('a[href="#signup"], a[href="#login"]')
+        .forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.login-form').style.display =
+              link.getAttribute('href') === '#login' ? 'block' : 'none';
+            document.getElementById('signup').style.display =
+              link.getAttribute('href') === '#signup' ? 'block' : 'none';
+          });
+        });
+
+      // Login Form
+      document
+        .getElementById('loginForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value;
+          const password = document.getElementById('loginPassword').value;
+          const result = await login(email, password);
+          if (result.success) {
+            window.location.href = 'index.html';
+          } else {
+            alert('Login failed: ' + result.error);
+          }
+        });
+
+      // Signup Form
+      document
+        .getElementById('signupForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('signupEmail').value;
+          const password = document.getElementById('signupPassword').value;
+          const displayName = document.getElementById('displayName').value;
+          const result = await signup(email, password);
+          if (result.success) {
+            // Set display name
+            import(
+              'https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js'
+            ).then(({ updateProfile }) => {
+              updateProfile(result.user, { displayName });
+            });
+            alert('Account created! Redirecting to login...');
+            window.location.href = 'login.html';
+          } else {
+            alert('Signup failed: ' + result.error);
+          }
+        });
+
+      // Forgot Password
+      document
+        .getElementById('forgotPassword')
+        .addEventListener('click', async (e) => {
+          e.preventDefault();
+          const email = prompt('Enter your email for reset:');
+          if (email) {
+            const result = await forgotPassword(email);
+            if (result.success) {
+              alert('Password reset email sent! Check your inbox.');
+            } else {
+              alert('Error: ' + result.error);
+            }
+          }
+        });
+    </script>
+  </body>
+</html>

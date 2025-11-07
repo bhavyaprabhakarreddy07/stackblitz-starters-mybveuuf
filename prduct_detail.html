@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="pageTitle">Loading Product...</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Detail Page Specific Styles (Can be moved to styles.css) */
+      .detail-container {
+        max-width: 1100px;
+        margin: 50px auto;
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .product-image-section {
+        flex: 1;
+        position: sticky;
+        top: 100px; /* Adjust for sticky header */
+      }
+
+      .product-image-section img {
+        width: 100%;
+        height: auto;
+        max-height: 700px;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-details-section {
+        flex: 1.2;
+      }
+
+      #productName { font-size: 2.5em; margin-bottom: 5px; }
+      #productCategory { color: var(--accent-purple); font-weight: bold; margin-bottom: 20px; }
+      #rentalPricing h3 { margin-top: 0; color: var(--text-color); }
+      #rentalPricing p { margin: 5px 0; }
+
+      /* Booking Form Styles */
+      #bookingForm {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        border: 1px solid #eee;
+      }
+      #bookingForm label {
+        display: block;
+        font-weight: bold;
+        margin-top: 15px;
+      }
+      #bookingForm input[type="date"],
+      #bookingForm select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .date-selector {
+        display: flex;
+        gap: 20px;
+      }
+
+      .cost-summary {
+        margin-top: 20px;
+        padding: 15px;
+        border-top: 1px dashed var(--accent-purple);
+      }
+      .cost-summary p {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.1em;
+        margin: 5px 0;
+      }
+      .cost-summary .total {
+        font-weight: bold;
+        font-size: 1.3em;
+        color: var(--text-color);
+      }
+
+      .error-message {
+        color: red;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+        <header class="site-header">
+            <div class="header-content">
+        <div class="header-top">
+          <a href="index.html">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo"/>
+          </a>
+          <h1>Everbloom Rentals</h1>
+                    <div id="authContainer"></div>
+          <a href="cart.html" class="cart-icon">🛒 (<span id="cartCount">0</span>)</a>
+        </div>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="products.html?filter=ethnic">Ethnic Wear</a>
+          <a href="products.html?filter=party">Party Wear</a>
+          <a href="products.html?filter=fancy">Fancy Dress</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="detail-container" id="productDetailContainer">
+        <p id="loadingMessage">Loading product details...</p>
+        
+                
+      </div>
+    </main>
+
+        <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+    <script type="module" src="product_detail_logic.js"></script>
+    <script type="module" src="cart_state.js"></script>   </body>
+</html>

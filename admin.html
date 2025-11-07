@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Everbloom Rentals 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <!-- 🌸 Header - Full Navigation Like Normal User -->
+    <header class="site-header sticky-header">
+      <div class="header-content">
+        <div class="header-top">
+          <img
+            src="https://i.imgur.com/4AiXzf8.png"
+            alt="Everbloom Logo"
+            class="small-logo"
+          />
+          <div class="header-title">
+            <h1>Everbloom Rentals - Admin Dashboard</h1>
+            <p class="tagline">Manage your blooming collection!</p>
+          </div>
+        </div>
+        <nav class="main-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="accessories.html" class="nav-link">Accessories</a>
+
+          <div class="nav-icons">
+            <a href="cart.html" class="nav-icon">🛒 Cart</a>
+            <div class="dropdown">
+              <a href="#" class="nav-icon dropdown-toggle">
+                👤 <span id="profileNameDisplay">Profile</span>
+              </a>
+              <div class="dropdown-content" id="profileDropdown"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 🌸 Admin Hero Section - Good Looking Intro -->
+    <section
+      class="hero"
+      style="
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(135deg, #ffb6c1, #e6e6fa);
+      "
+    >
+      <h2>Welcome to Admin Dashboard</h2>
+      <p
+        style="color: #fff; font-size: 1.2em; max-width: 800px; margin: 0 auto"
+      >
+        Manage products, view orders, and keep the blooms growing! Use the tools
+        below to add new items or update existing ones.
+      </p>
+    </section>
+
+    <!-- 🌸 Add New Product - Styled Section -->
+    <section
+      class="admin-section"
+      style="max-width: 1200px; margin: 60px auto; padding: 0 20px"
+    >
+      <div
+        class="card"
+        style="
+          padding: 40px;
+          border-radius: 12px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+          background: #fff;
+        "
+      >
+        <h2 style="text-align: center; margin-bottom: 30px; color: #ff69b4">
+          Add New Product
+        </h2>
+        <form class="admin-form" id="addProductForm">
+          <div class="form-group">
+            <label for="productName">Name</label>
+            <input type="text" id="productName" required />
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" id="price" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="deposit">Deposit (0 for sales)</label>
+            <input type="number" id="deposit" step="0.01" value="0" required />
+          </div>
+          <div class="form-group">
+            <label for="imageFile">Image File (Browse to upload)</label>
+            <input type="file" id="imageFile" accept="image/*" required />
+            <small style="color: #666">Upload JPG/PNG images only.</small>
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="ethnic">Ethnic</option>
+              <option value="partywear">Partywear</option>
+              <option value="accessory">Accessory</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="condition">Condition</label>
+            <select id="condition" required>
+              <option value="Brand New">Brand New</option>
+              <option value="Gently Used">Gently Used</option>
+              <option value="Used Lot">Used Lot</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="type">Type</label>
+            <select id="type" required>
+              <option value="rental">Rental</option>
+              <option value="sale">Sale</option>
+            </select>
+          </div>
+          <button type="submit" class="btn" style="width: 100%">
+            Add Product
+          </button>
+        </form>
+      </div>
+
+      <h2 style="text-align: center; margin: 60px 0 30px; color: #ff69b4">
+        Manage Products
+      </h2>
+      <div
+        id="productsList"
+        style="
+          background: #fff;
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        "
+      ></div>
+
+      <h2 style="text-align: center; margin: 60px 0 30px; color: #ff69b4">
+        Order Dispatch Management
+      </h2>
+      <div
+        class="order-list"
+        id="ordersList"
+        style="
+          background: #fff;
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        "
+      ></div>
+    </section>
+
+    <footer>
+      © 2025 Everbloom Rentals — Made with 💕 for your little stars
+    </footer>
+
+    <script type="module">
+      import { initAuth, setProfileElements } from './auth_state.js';
+      import { initAdmin } from './admin.js';
+
+      // Fix: Set elements first
+      setProfileElements(
+        document.getElementById('profileDropdown'),
+        document.getElementById('profileNameDisplay')
+      );
+      initAuth();
+
+      initAdmin();
+
+      // Sticky header
+      window.addEventListener('scroll', function () {
+        const header = document.querySelector('.sticky-header');
+        header.classList.toggle('shrink', window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

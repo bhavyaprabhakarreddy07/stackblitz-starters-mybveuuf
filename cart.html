@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Everbloom Rentals 🌸</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="auth_state.js"></script>
+  <script type="module" src="cart.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header sticky-header">
+    <div class="header-content">
+      <div class="header-top">
+        <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo">
+        <div class="header-title">
+          <h1>Everbloom Rentals</h1>
+          <p class="tagline">Dress up your little star for every occasion — without buying new!</p>
+        </div>
+      </div>
+      <nav class="main-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="accessories.html" class="nav-link">Accessories</a>
+
+        <div class="nav-icons">
+          <a href="cart.html" class="nav-icon">🛒 Cart</a>
+          <div class="dropdown">
+            <a href="#" class="nav-icon dropdown-toggle">
+              👤 <span id="profileNameDisplay">Profile</span>
+            </a>
+            <div class="dropdown-content" id="profileDropdown"></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding: 40px 20px; max-width: 800px; margin: 0 auto;">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="totals" id="totals"></div>
+
+    <h3 style="margin-top: 40px;">Delivery Address</h3>
+    <select id="addressSelect" style="width: 100%; padding: 10px; margin-bottom: 20px;">
+      <option value="">Select an address</option>
+      <!-- Options loaded dynamically -->
+    </select>
+    <p>Or <a href="addresses.html" style="color: #FF69B4;">add a new address</a>.</p>
+
+    <button id="placeOrderBtn" class="btn" style="width: 100%; margin-top: 20px; font-size: 18px;">Place Order</button>
+    <a href="index.html" class="btn-outline" style="display: block; text-align: center; margin-top: 10px;">Continue Shopping</a>
+  </section>
+
+  <footer>
+    © 2025 Everbloom Rentals — Made with 💕 for your little stars
+  </footer>
+
+  <script type="module">
+    import { initAuth, setProfileElements } from './auth_state.js';
+    import { initCart, loadUserAddressesForCart, placeOrderWithAddress } from './cart.js';
+
+    setProfileElements(document.getElementById('profileDropdown'), document.getElementById('profileNameDisplay'));
+    initAuth();
+
+    initCart();
+
+    // Load addresses for select
+    setTimeout(loadUserAddressesForCart, 1000);
+
+    // Update placeOrderBtn to use new function
+    document.getElementById('placeOrderBtn').addEventListener('click', placeOrderWithAddress);
+
+    // Sticky header
+    window.addEventListener('scroll', () => {
+      document.querySelector('.sticky-header')?.classList.toggle('shrink', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

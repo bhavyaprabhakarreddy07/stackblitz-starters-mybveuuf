@@ -1,0 +1,112 @@
+/* login.css */
+
+/* Global adjustments for login page */
+body {
+  padding-top: 0; /* Remove padding from sticky header in index.html */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #FFF0F5; /* Matches body background from styles.css */
+}
+
+.site-header.minimal-header {
+  position: relative; /* Make header non-sticky for a clean login look */
+  box-shadow: none;
+  padding: 15px 0;
+}
+.site-header.minimal-header .header-content {
+  max-width: 600px;
+}
+.site-header.minimal-header .header-top {
+  margin-bottom: 0;
+}
+
+
+/* Login Container */
+.login-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-box {
+  background-color: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.login-box h2 {
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #6c757d;
+  margin-bottom: 30px;
+}
+
+/* Google Sign-In Button Style */
+.google-btn {
+  width: 100%;
+  background-color: #4285F4;
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.google-btn img {
+  height: 20px;
+  width: 20px;
+  background-color: white;
+  padding: 5px;
+  border-radius: 2px;
+}
+
+.google-btn:hover {
+  background-color: #357ae8;
+}
+
+.or-divider {
+  margin: 20px 0;
+  font-size: 0.9em;
+  color: #aaa;
+  position: relative;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #eee;
+}
+
+.or-divider::before {
+  left: 0;
+}
+
+.or-divider::after {
+  right: 0;
+}
+
+.back-link {
+  display: block;
+  margin-top: 20px;
+  color: var(--accent-purple);
+  text-decoration: none;
+}

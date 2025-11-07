@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everbloom Rentals 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Firebase v9 -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth_state.js"></script>
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <!-- 🌸 Header -->
+    <header class="site-header sticky-header">
+      <div class="header-content">
+        <div class="header-top">
+          <img
+            src="https://i.imgur.com/4AiXzf8.png"
+            alt="Everbloom Logo"
+            class="small-logo"
+          />
+          <div class="header-title">
+            <h1>Everbloom Rentals</h1>
+            <p class="tagline">
+              Dress up your little star for every occasion — without buying new!
+            </p>
+          </div>
+        </div>
+
+        <nav class="main-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <!-- Updated to separate products page -->
+          <a href="accessories.html" class="nav-link">Accessories</a>
+
+          <div class="nav-icons">
+            <a href="cart.html" class="nav-icon">🛒 Cart</a>
+
+            <div class="dropdown">
+              <a href="#" class="nav-icon dropdown-toggle">
+                👤 <span id="profileNameDisplay">Profile</span>
+              </a>
+              <div class="dropdown-content" id="profileDropdown"></div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 🌸 Hero Section with Sample Images Only -->
+    <section class="hero">
+      <div class="hero-images">
+        <img src="https://i.imgur.com/uk5vNf1.jpg" alt="Ethnic Dress Sample" />
+        <img src="https://i.imgur.com/vxqzTLC.jpg" alt="Party Dress Sample" />
+      </div>
+
+      <div style="text-align: center; margin-top: 30px">
+        <a href="products.html" class="btn">View All Products</a>
+      </div>
+    </section>
+
+    <!-- 🌸 Features -->
+    <section class="features">
+      <div class="card">
+        <h3>👗 Premium Quality</h3>
+        <p>
+          Beautifully curated ethnic and party wear outfits from top brands.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🚚 Easy Rentals</h3>
+        <p>Rent in just a few clicks. Fast delivery and smooth returns.</p>
+      </div>
+      <div class="card">
+        <h3>💸 Refundable Deposit</h3>
+        <p>Security deposit refunded as soon as outfit is returned safely.</p>
+      </div>
+    </section>
+
+    <!-- 🌸 Footer -->
+    <footer>
+      © 2025 Everbloom Rentals — Made with 💕 for your little stars
+    </footer>
+
+    <!-- 🌸 Init Script -->
+    <script type="module">
+      import { initAuth, setProfileElements } from './auth_state.js';
+
+      // Fix: Set elements FIRST, then init auth (ensures dropdown updates on load)
+      setProfileElements(
+        document.getElementById('profileDropdown'),
+        document.getElementById('profileNameDisplay')
+      );
+      initAuth();
+
+      // Sticky header shrink
+      window.addEventListener('scroll', function () {
+        const header = document.querySelector('.sticky-header');
+        header.classList.toggle('shrink', window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

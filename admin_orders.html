@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Order Management | Everbloom</title>
+    <link rel="stylesheet" href="styles.css" />
+    
+        <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js" type="module"></script>
+
+    <style> /* (CSS for order cards/layout goes here from previous response) */ </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="header-content">
+        <div class="header-top">
+          <a href="index.html">
+            <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo"/>
+          </a>
+          <h1>Admin Order Fulfillment</h1>
+          <div id="authContainer"></div>
+        </div>
+        <nav class="main-nav">
+          <a href="admin.html">Manage Products</a>
+          <a href="admin_orders.html" class="active">Manage Orders</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="admin-orders-container">
+        <h2>All Pending and Active Rental Orders</h2>
+        <div id="ordersList">
+          <p id="loadingMessage">Checking admin status and loading orders...</p>
+        </div>
+      </div>
+    </main>
+
+        <script type="module" src="firebase.js"></script>
+    <script type="module" src="admin_auth.js"></script>     <script type="module" src="admin_orders_logic.js"></script>
+  </body>
+</html>

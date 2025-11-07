@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Everbloom Rentals 🌸</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="auth_state.js"></script>
+</head>
+<body>
+  <!-- 🌸 Header -->
+  <header class="site-header sticky-header">
+    <div class="header-content">
+      <div class="header-top">
+        <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo" />
+        <div class="header-title">
+          <h1>Everbloom Rentals</h1>
+          <p class="tagline">Dress up your little star for every occasion — without buying new!</p>
+        </div>
+      </div>
+
+      <nav class="main-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="accessories.html" class="nav-link">Accessories</a>
+
+        <div class="nav-icons">
+          <a href="cart.html" class="nav-icon">🛒 Cart</a>
+
+          <div class="dropdown">
+            <a href="#" class="nav-icon dropdown-toggle">
+              👤 <span id="profileNameDisplay">Profile</span>
+            </a>
+            <div class="dropdown-content" id="profileDropdown"></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 🌸 About Hero -->
+  <section class="hero" style="text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #FFB6C1, #E6E6FA);">
+    <h2>About Everbloom Rentals</h2>
+    <p style="color: #fff; font-size: 1.2em; max-width: 800px; margin: 0 auto 40px;">
+      Where every child's special moment blooms with joy, sustainability, and style.
+    </p>
+  </section>
+
+  <!-- 🌸 About Description -->
+  <section class="about-description" style="max-width: 1200px; margin: 60px auto; padding: 0 20px;">
+    <div style="text-align: center; margin-bottom: 50px;">
+      <h2>Our Story</h2>
+      <p style="font-size: 1.1em; color: #666; line-height: 1.7; max-width: 800px; margin: 0 auto;">
+        Founded in 2025, Everbloom Rentals was born from a simple idea: why buy when you can bloom? 
+        As parents ourselves, we know the magic of seeing our little ones dressed up for festivals, parties, and milestones. 
+        But we also know the clutter of barely-worn outfits gathering dust. That's why we curate a blooming collection of premium ethnic and partywear—rented, loved, and returned to shine for the next child.
+      </p>
+    </div>
+
+    <div class="about-features" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-bottom: 60px;">
+      <div class="card" style="padding: 30px; text-align: center;">
+        <h3 style="color: #FF69B4; margin-bottom: 15px;">🌱 Sustainable Joy</h3>
+        <p>Renting reduces waste and lets more families celebrate without excess. One outfit, endless smiles!</p>
+      </div>
+      <div class="card" style="padding: 30px; text-align: center;">
+        <h3 style="color: #FF69B4; margin-bottom: 15px;">👨‍👩‍👧‍👦 For Little Stars</h3>
+        <p>Sizes 2-12 years, from tiny tots to tweens. Every bloom, big or small.</p>
+      </div>
+      <div class="card" style="padding: 30px; text-align: center;">
+        <h3 style="color: #FF69B4; margin-bottom: 15px;">✨ Quality First</h3>
+        <p>Handpicked from trusted brands, professionally cleaned, and inspected for perfection.</p>
+      </div>
+    </div>
+
+    <div style="background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px;">
+      <h3 style="text-align: center; color: #FF69B4; margin-bottom: 30px;">Why Choose Everbloom?</h3>
+      <ul style="list-style: none; padding: 0; max-width: 600px; margin: 0 auto;">
+        <li style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 8px; text-align: center;">Fast 2-3 day delivery across India</li>
+        <li style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 8px; text-align: center;">Hassle-free returns within 7 days</li>
+        <li style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 8px; text-align: center;">Full deposit refund on safe return</li>
+        <li style="margin-bottom: 15px; padding: 10px; background: #f9f9f9; border-radius: 8px; text-align: center;">24/7 customer support for your peace of mind</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 🌸 Contact Section -->
+  <section class="contact-section" style="background: #E6E6FA; padding: 60px 20px; text-align: center;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2>Get in Touch</h2>
+      <p style="color: #666; margin-bottom: 40px; font-size: 1.1em;">We're blooming with excitement to hear from you! Whether it's a question about sizes, a special request, or just a hello.</p>
+      <div class="contact-details" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 800px; margin: 0 auto;">
+        <div class="card" style="padding: 30px;">
+          <h3 style="color: #FF69B4;">📧 Email</h3>
+          <p><a href="mailto:hello@everbloomrentals.com" style="color: #333; font-weight: bold;">hello@everbloomrentals.com</a></p>
+          <p style="color: #666;">Responses within 24 hours</p>
+        </div>
+        <div class="card" style="padding: 30px;">
+          <h3 style="color: #FF69B4;">📞 Phone</h3>
+          <p style="font-weight: bold;">+91 98765 43210</p>
+          <p style="color: #666;">Mon-Sat, 9AM-6PM IST</p>
+        </div>
+        <div class="card" style="padding: 30px;">
+          <h3 style="color: #FF69B4;">📍 Address</h3>
+          <p>123 Blossom Street<br>Flower City, Mumbai, MH 400001<br>India</p>
+        </div>
+        <div class="card" style="padding: 30px;">
+          <h3 style="color: #FF69B4;">🌐 Follow Us</h3>
+          <p><a href="#" style="color: #333;">@everbloomrentals</a> on Instagram</p>
+          <p><a href="#" style="color: #333;">@everbloomrentals</a> on X (Twitter)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌸 Footer -->
+  <footer>
+    © 2025 Everbloom Rentals — Made with 💕 for your little stars
+  </footer>
+
+  <!-- 🌸 Init Script -->
+  <script type="module">
+    import { initAuth, setProfileElements } from './auth_state.js';
+
+    // Fix: Set elements FIRST, then init auth
+    setProfileElements(document.getElementById('profileDropdown'), document.getElementById('profileNameDisplay'));
+    initAuth();
+
+    // Sticky header shrink
+    window.addEventListener('scroll', function () {
+      const header = document.querySelector('.sticky-header');
+      header.classList.toggle('shrink', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Everbloom Rentals</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js" type="module"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js" type="module"></script>
+    <style> /* (CSS for register container goes here from previous response) */ </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo"/>
+                </a>
+                <h1>Create Your Account</h1>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="register-container">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn primary-btn" id="registerButton">Register</button>
+            </form>
+            <p class="error-message" id="errorMessage"></p>
+            <div class="switch-link">
+                Already have an account? <a href="login.html">Log In Here</a>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="register.js"></script>
+</body>
+</html>

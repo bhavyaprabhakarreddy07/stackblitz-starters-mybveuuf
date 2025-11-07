@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - Everbloom Rentals 🌸</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="auth_state.js"></script>
+  <script type="module" src="orders.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header sticky-header">
+    <div class="header-content">
+      <div class="header-top">
+        <img src="https://i.imgur.com/4AiXzf8.png" alt="Everbloom Logo" class="small-logo" />
+        <div class="header-title">
+          <h1>Everbloom Rentals</h1>
+          <p class="tagline">Dress up your little star for every occasion — without buying new!</p>
+        </div>
+      </div>
+
+      <nav class="main-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="accessories.html" class="nav-link">Accessories</a>
+
+        <div class="nav-icons">
+          <a href="cart.html" class="nav-icon">🛒 Cart</a>
+
+          <div class="dropdown">
+            <a href="#" class="nav-icon dropdown-toggle">
+              👤 <span id="profileNameDisplay">Profile</span>
+            </a>
+            <div class="dropdown-content" id="profileDropdown"></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Orders Section -->
+  <section style="padding: 40px 20px; max-width: 800px; margin: 0 auto;">
+    <h2>My Orders</h2>
+    <div id="ordersList" class="order-list">
+      <p>Loading orders...</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Everbloom Rentals — Made with 💕 for your little stars
+  </footer>
+
+  <script type="module">
+    import { initAuth, setProfileElements } from './auth_state.js';
+    import { loadUserOrders } from './orders.js';
+
+    setProfileElements(document.getElementById('profileDropdown'), document.getElementById('profileNameDisplay'));
+    initAuth();
+
+    // Load orders after auth
+    setTimeout(loadUserOrders, 1000);
+
+    // Sticky header
+    window.addEventListener('scroll', () => {
+      document.querySelector('.sticky-header')?.classList.toggle('shrink', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
